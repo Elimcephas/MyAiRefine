@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing</title>
+
+    <style>
+      :root {
+        --bg: #f6f7fb;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --shadow: 0 10px 25px rgba(2, 6, 23, 0.08);
+
+        --primary: #2563eb;
+        --primary-hover: #1d4ed8;
+        --success: #16a34a;
+
+        --radius: 14px;
+        --space-1: 6px;
+        --space-2: 10px;
+        --space-3: 14px;
+        --space-4: 18px;
+        --space-5: 24px;
+        --space-6: 32px;
+
+        --container: 1100px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          "Noto Sans", "Liberation Sans", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.5;
+      }
+
+      .container {
+        width: min(var(--container), 100% - 2 * var(--space-5));
+        margin-inline: auto;
+      }
+
+      .page {
+        padding-block: clamp(24px, 5vw, 56px);
+      }
+
+      .page__header {
+        text-align: center;
+        margin-bottom: var(--space-6);
+      }
+
+      .page__title {
+        margin: 0 0 var(--space-2);
+        font-size: clamp(24px, 3.5vw, 40px);
+        letter-spacing: -0.02em;
+      }
+
+      .page__subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(14px, 2vw, 16px);
+      }
+
+      .pricing-grid {
+        display: grid;
+        gap: var(--space-5);
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        align-items: stretch;
+      }
+
+      .pricing-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: var(--space-5);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .pricing-card__badge {
+        align-self: flex-start;
+        background: rgba(37, 99, 235, 0.1);
+        color: var(--primary);
+        border: 1px solid rgba(37, 99, 235, 0.25);
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 12px;
+        margin-bottom: var(--space-3);
+      }
+
+      .pricing-card__title {
+        margin: 0 0 var(--space-1);
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .pricing-card__desc {
+        margin: 0 0 var(--space-4);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .pricing-card__price {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin: 0 0 var(--space-4);
+      }
+
+      .pricing-card__amount {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--success);
+      }
+
+      .pricing-card__period {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .pricing-card__features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 var(--space-5);
+        border-top: 1px solid var(--border);
+      }
+
+      .pricing-card__features li {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      .pricing-card__cta {
+        margin-top: auto;
+      }
+
+      .button {
+        appearance: none;
+        border: 0;
+        background: var(--primary);
+        color: #fff;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        width: 100%;
+        cursor: pointer;
+      }
+
+      .button:hover {
+        background: var(--primary-hover);
+      }
+
+      .button:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, 0.35);
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <div class="container">
+        <header class="page__header">
+          <h1 class="page__title">Simple, transparent pricing</h1>
+          <p class="page__subtitle">Start small, upgrade anytime. No hidden fees.</p>
+        </header>
+
+        <section class="pricing-grid" aria-label="Pricing plans">
+          <article class="pricing-card" aria-label="Basic plan">
+            <div class="pricing-card__badge">Popular</div>
+            <h2 class="pricing-card__title">Basic Plan</h2>
+            <p class="pricing-card__desc">Great for trying things out and personal projects.</p>
+
+            <p class="pricing-card__price">
+              <span class="pricing-card__amount">$9.99</span>
+              <span class="pricing-card__period">/ month</span>
+            </p>
+
+            <ul class="pricing-card__features">
+              <li>1 GB Storage</li>
+              <li>Basic Support</li>
+              <li>All Core Features</li>
+            </ul>
+
+            <div class="pricing-card__cta">
+              <button class="button" type="button">Start Trial</button>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
